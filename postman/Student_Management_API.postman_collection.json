@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Student Management REST API (Module 03)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check (MySQL Connectivity)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rollNumber\": \"CS2026-101\",\n  \"fullName\": \"Mohamed Abdulla A\",\n  \"email\": \"abdulla@example.edu\",\n  \"phone\": \"9876543210\",\n  \"department\": \"Cybersecurity\",\n  \"year\": \"3rd Year\",\n  \"gpa\": 9.1\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Retrieve All Students (with optional search)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?q="
+      }
+    },
+    {
+      "name": "Retrieve Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Update Student By ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rollNumber\": \"CS2026-101\",\n  \"fullName\": \"Mohamed Abdulla A\",\n  \"email\": \"abdulla@example.edu\",\n  \"phone\": \"9876543210\",\n  \"department\": \"Computer Science\",\n  \"year\": \"4th Year\",\n  \"gpa\": 9.3\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Delete Student By ID",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    }
+  ]
+}
